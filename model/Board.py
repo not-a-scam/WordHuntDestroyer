@@ -1,5 +1,9 @@
-import Cell
+from cell import Cell
 class Board:
+    rows: int
+    cols: int
+    grid: list[list[Cell]]
+    
     def __init__(self, rows, cols):
         self.rows = rows
         self.cols = cols
