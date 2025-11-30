@@ -1,4 +1,5 @@
 from dictionary.trie import Trie
+from dictionary.dictionary import Dictionary
 import json
 
 
@@ -55,33 +56,14 @@ def find_words(board, dictionary):
     return found
 
 
-def init_dictionary():
-    with open("data/dict/words_dictionary.json", "r") as file:
-        words = json.load(file).keys()
 
-    dictionary = Trie(words)
-    return dictionary
-
-
-def init_board(_rows, _cols):
-    board = [[0 for _ in range(_cols)] for _ in range(_rows)]
-    for r in range(_rows):
-        rawrow = input(f"Enter characters for row {r} (length {_cols}): ").strip().upper()
-        if len(rawrow) == _cols:
-            for c in range(_cols):
-                board[r][c] = rawrow[c]
-        else:
-            print("Invalid row length. Please enter characters one by one.")
-            for c in range(_cols):
-                board[r][c] = input(f"Enter character for cell ({r}, {c}): ").strip().upper()
-    return board
 
 
 if __name__ == "__main__":
     _rows = 4
     _cols = 4
 
-    dictionary = init_dictionary()
+    dictionary = Dictionary()
     board = init_board(_rows, _cols)
 
     answers = find_words(board, dictionary)
