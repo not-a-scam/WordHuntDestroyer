@@ -17,14 +17,6 @@ class Trie:
             current_dict[Trie._end] = Trie._end
         return root
     
-    def in_trie(self, word: str) -> bool:
-        current_dict = self.root
-        for letter in word:
-            if letter not in current_dict:
-                return False
-            current_dict = current_dict[letter]
-        return Trie._end in current_dict
-    
     def has_prefix(self, prefix: str) -> bool:
         current_dict = self.root
         for letter in prefix:
@@ -32,6 +24,14 @@ class Trie:
                 return False
             current_dict = current_dict[letter]
         return True
+    
+    def has_word(self, word: str) -> bool:
+        current_dict = self.root
+        for letter in word:
+            if letter not in current_dict:
+                return False
+            current_dict = current_dict[letter]
+        return Trie._end in current_dict
     
     def insert(self, word: str) -> None:
         current_dict = self.root
