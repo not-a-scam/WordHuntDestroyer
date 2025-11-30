@@ -1,12 +1,16 @@
 from model.board import Board
+from detector.detector import Detector
 
 
 if __name__ == "__main__":
+    
+    detector = Detector()
+    screenshot = detector.capture_screenshot()
+    
     _rows = 4
     _cols = 4
 
-    board = Board(_rows, _cols)
-    board.fill_cells()
+    board = detector.board_from_screenshot(screenshot, _rows, _cols)
     for r in range(_rows):
         print(" ".join(board.get_cell(r, c).get_character() or '.' for c in range(_cols)))
     answers = board.find_words()
