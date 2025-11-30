@@ -21,8 +21,9 @@ class Board:
                     self.get_cell(r, c).set_character(rawrow[c])
                 break
 
-    def set_cell(self, row: int, col: int, character: str):
+    def set_cell(self, row: int, col: int, character: str, coord: tuple[int, int] = (0, 0)):
         self.get_cell(row, col).set_character(character)
+        self.get_cell(row, col).set_coord(coord)
 
     def get_cell(self, row: int, col: int) -> Cell:
         return self.grid[row][col]

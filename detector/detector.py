@@ -21,7 +21,11 @@ from model.board import Board
 class Detector:
 
     # bbox format: (left, top, width, height)
-    bbox: Tuple[int, int, int, int] = (51, 375, 219, 219)
+    SS_LEFT = 51
+    SS_TOP = 375
+    SS_WIDTH = 219
+    SS_HEIGHT = 219
+    bbox: Tuple[int, int, int, int] = (SS_LEFT, SS_TOP, SS_WIDTH, SS_HEIGHT)
 
     # Grid layout constants (pixels)
     # `GRID_LEFT_OFFSET` and `GRID_TOP_OFFSET` are the pixel offsets from the
@@ -53,9 +57,10 @@ class Detector:
             return img
         
     @staticmethod
-    def crop_grid(img: Image.Image, rows: int, cols: int) -> list[Tuple[Tuple[int, int], Image.Image]]:
+    def crop_grid(img: Image.Image, rows: int, cols: int) -> list[Tuple[Tuple[int, int], Image.Image, Tuple[int, int]]]:
         """Crop a grid of `rows` x `cols` from `img` and return a list of
-        ((row, col), crop) tuples.
+        ((row, col), crop, (center_x, center_y)) tuples where centers are
+        pixel coordinates relative to the top-left of `img`.
         """
         w, h = img.size
 
@@ -72,14 +77,18 @@ class Detector:
         cell_w = (w - left_offset - right_offset - gutter * (cols - 1)) / cols
         cell_h = (h - top_offset - bottom_offset - gutter * (rows - 1)) / rows
 
-        crops: list[Tuple[Tuple[int, int], Image.Image]] = []
+        crops: list[Tuple[Tuple[int, int], Image.Image, Tuple[int, int]]] = []
         for r in range(rows):
             for c in range(cols):
                 left = int(round(left_offset + c * (cell_w + gutter)))
                 upper = int(round(top_offset + r * (cell_h + gutter)))
                 right = int(round(left + cell_w))
                 lower = int(round(upper + cell_h))
-                crops.append(((r, c), img.crop((left, upper, right, lower))))
+                crop = img.crop((left, upper, right, lower))
+                # center relative to image top-left
+                center_x = int(round(left + (cell_w / 2.0)))
+                center_y = int(round(upper + (cell_h / 2.0)))
+                crops.append(((r, c), crop, (center_x, center_y)))
 
         return crops
 
@@ -104,7 +113,7 @@ class Detector:
         # For each crop, find the best-matching template by lowest combined
         # score. The combined score mixes grayscale MAE, edge MAE and gradient
         # MAE so small structural differences (tails/legs) are emphasized.
-        for (r, c), crop in crops:
+        for (r, c), crop, center in crops:
             crop_gray = crop.convert('L')
             crop_arr = np.array(crop_gray).astype(np.float32)
             ch, cw = crop_arr.shape
@@ -180,7 +189,12 @@ class Detector:
             # Fallback: if nothing matched, leave empty string; otherwise set
             # the best letter (use only first character to be safe).
             if best_letter:
-                board.set_cell(r, c, best_letter[0])
+                # convert image-local center to screen coordinates using bbox
+                screen_left = int(self.bbox[0])
+                screen_top = int(self.bbox[1])
+                screen_x = screen_left + int(center[0])
+                screen_y = screen_top + int(center[1])
+                board.set_cell(r, c, best_letter[0], coord=(screen_x, screen_y))
 
         return board
         
