@@ -1,6 +1,5 @@
-from model.board import Board
 from detector.detector import Detector
-
+from solver.mouse import play_answers
 
 if __name__ == "__main__":
     
@@ -16,5 +15,10 @@ if __name__ == "__main__":
     answers = board.find_words()
 
     print(f"Found {len(answers.keys())} words")
-    for w in sorted(answers.keys()):
-        print(f"{w}: {answers[w]}")
+    play_answers(
+        board,
+        answers,
+        move_duration=0.03,
+        pause_between_words=0.05,
+        words=sorted(answers.keys(), key=lambda s: (-len(s), s)),
+    )

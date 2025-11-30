@@ -3,3 +3,4 @@ Pillow
 numpy
 mss
 pyautogui
+pynput

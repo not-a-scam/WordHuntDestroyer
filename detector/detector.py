@@ -20,6 +20,7 @@ from model.board import Board
 
 class Detector:
 
+    # bbox5x5: Tuple[int, int, int, int] = (36, 360, 248, 248)
     # bbox format: (left, top, width, height)
     SS_LEFT = 51
     SS_TOP = 375
