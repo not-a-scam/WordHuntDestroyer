@@ -10,3 +10,9 @@ class Cell:
         self.character = character
         self.row = row
         self.col = col
+        
+    def set_character(self, character: str):
+        self.character = character
+        
+    def get_character(self) -> str:
+        return self.character

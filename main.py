@@ -6,6 +6,7 @@ if __name__ == "__main__":
     _cols = 4
 
     board = Board(_rows, _cols)
+    board.fill_cells()
     answers = board.find_words()
 
     print(f"Found {len(answers.keys())} words")

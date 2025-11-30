@@ -6,21 +6,23 @@ class Board:
     cols: int
     grid: list[list[Cell]]
     
-    def __init__(self, rows, cols):
+    def __init__(self, rows: int, cols: int):
         self.rows = rows
         self.cols = cols
-        self.grid = [[0 for _ in range(cols)] for _ in range(rows)]
-        for r in range(rows):
+        self.grid = [[Cell('') for _ in range(cols)] for _ in range(rows)]
+
+    def fill_cells(self):
+        for r in range(self.rows):
             while(True):
-                rawrow = input(f"Enter characters for row {r} (length {cols}): ").strip().upper()
-                if len(rawrow) != cols:
+                rawrow = input(f"Enter characters for row {r} (length {self.cols}): ").strip().upper()
+                if len(rawrow) != self.cols:
                     continue
-                for c in range(cols):
-                    self.grid[r][c] = Cell(rawrow[c])
+                for c in range(self.cols):
+                    self.get_cell(r, c).set_character(rawrow[c])
                 break
 
     def set_cell(self, row: int, col: int, character: str):
-        self.grid[row][col] = Cell(character)
+        self.get_cell(row, col).set_character(character)
 
     def get_cell(self, row: int, col: int) -> Cell:
         return self.grid[row][col]
@@ -31,21 +33,19 @@ class Board:
         Board letters may be uppercased; the trie is checked in lowercase.
         Returns a set of found words (uppercase, as they appear on the board).
         """
-        rows = self.rows
-        cols = self.cols
-        visited = [[False for _ in range(cols)] for _ in range(rows)]
+        visited = [[False for _ in range(self.cols)] for _ in range(self.rows)]
         path = []
         found = dict()
 
         def recurse(prefix, r, c, path):
             # check bounds first
-            if r < 0 or r >= rows or c < 0 or c >= cols:
+            if r < 0 or r >= self.rows or c < 0 or c >= self.cols:
                 return
             if visited[r][c]:
                 return
 
             # compute the new prefix including this cell's letter before mutating state
-            letter = self.get_cell(r, c).character
+            letter = self.get_cell(r, c).get_character()
             new_word = prefix + letter
             new_word_lower = new_word.lower()
 
@@ -71,8 +71,8 @@ class Board:
                 visited[r][c] = False
                 path.pop()
 
-        for row in range(rows):
-            for col in range(cols):
+        for row in range(self.rows):
+            for col in range(self.cols):
                 recurse("", row, col, path)
 
         return found    
