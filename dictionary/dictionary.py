@@ -2,8 +2,7 @@ from dictionary.trie import Trie
 import json
 
 class Dictionary:
-    """Dictionary helper that exposes a class-level `trie` built from
-    `data/dict/Dictionary.txt`.
+    """Dictionary helper that exposes a class-level `trie` object for word/prefix lookups.
     """
 
     trie: Trie = None
