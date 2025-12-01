@@ -30,7 +30,7 @@ if _project_root not in sys.path:
     sys.path.insert(0, _project_root)
 
 from model.board import Board
-from solver.mouse import play_answers
+from solver.solver import play_answers
 
 # Grid geometry (mirrors generate_templates.py)
 GRID_LEFT_OFFSET: int = 7

@@ -1,5 +1,5 @@
 from detector.detector import Detector
-from solver.mouse import play_answers
+from solver.solver import play_answers
 
 if __name__ == "__main__":
     

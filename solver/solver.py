@@ -1,13 +1,3 @@
-"""Mouse playback utilities for playing board answers as mouse movements.
-
-Functions here translate board cell paths (list of (row,col) tuples) into
-screen pixel coordinates using `board.get_cell(r, c).get_coord()` and then
-perform mouse movements.
-
-This module prefers `pyautogui` for cross-platform mouse control. If
-`pyautogui` is not installed the functions will fall back to a dry-run that
-prints coordinates instead of moving the pointer.
-"""
 from typing import Iterable, List, Tuple, Dict, Optional
 from pynput.mouse import Controller as _PynputController, Button as _PynputButton
 import time
@@ -25,15 +15,6 @@ except Exception:
 
 
 def path_to_coords(board, path: Iterable[Tuple[int, int]]) -> List[Tuple[int, int]]:
-    """Convert a path of (row, col) pairs into a list of pixel coordinates.
-
-    Args:
-        board: Board instance exposing `get_cell(row, col).get_coord()`.
-        path: Iterable of (row, col) integer pairs.
-
-    Returns:
-        List of (x, y) pixel coordinate tuples as returned by `get_coord()`.
-    """
     coords: List[Tuple[int, int]] = []
     for r, c in path:
         cell = board.get_cell(r, c)
@@ -48,20 +29,6 @@ def perform_mouse_path(
     pause_between_words: float = 0.2,
     button: str = "left",
 ):
-    """Move the mouse along the list of coords, simulating a swiping motion.
-
-    Behavior:
-    - Moves the pointer to the first coordinate.
-    - Presses mouse down and moves through remaining coords.
-    - Releases the mouse at the end.
-
-    Args:
-        coords: List of (x, y) pixel positions to traverse.
-        move_duration: Seconds for each move call to take (smaller = faster).
-        pause_between_words: Pause after finishing the path.
-        button: Mouse button name for pyautogui (default "left").
-    """
-
     if not coords:
         return
 
@@ -184,19 +151,6 @@ def play_answers(
     button: str = "left",
     enable_abort_hotkey: bool = True,
 ):
-    """Play a set of answers (from `board.find_words()`) as mouse movements.
-
-    Args:
-        board: Board instance.
-        answers: Mapping from word (string) to path (list of (row,col)).
-        words: Optional iterable of word strings specifying play order. If
-            omitted, words are played in iteration order of `answers`.
-        move_duration: Speed parameter passed to `perform_mouse_path`.
-        pause_between_words: Pause after each word.
-        dry_run: Force dry-run mode. If None and `pyautogui` absent, dry-run is used.
-        hold_down: Whether to hold down mouse button while dragging.
-        button: Mouse button to use.
-    """
     sequence = list(words) if words is not None else list(answers.keys())
 
     # Optionally start the abort hotkey listener so the user can press
