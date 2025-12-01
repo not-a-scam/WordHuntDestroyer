@@ -2,5 +2,5 @@ opencv-python
 Pillow
 numpy
 mss
-pyautogui
+PySide6
 pynput
