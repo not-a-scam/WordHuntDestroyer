@@ -22,8 +22,8 @@ class Detector:
 
     # bbox5x5: Tuple[int, int, int, int] = (36, 360, 248, 248)
     # bbox format: (left, top, width, height)
-    SS_LEFT = 51
-    SS_TOP = 375
+    SS_LEFT = 51 + 2
+    SS_TOP = 375 + 1
     SS_WIDTH = 219
     SS_HEIGHT = 219
     bbox: Tuple[int, int, int, int] = (SS_LEFT, SS_TOP, SS_WIDTH, SS_HEIGHT)
@@ -203,6 +203,7 @@ class Detector:
 if __name__ == "__main__":
     detector = Detector()
     screenshot = detector.capture_screenshot()
+    screenshot.save("test.png")
 
     _rows = 4
     _cols = 4

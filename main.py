@@ -2,8 +2,14 @@ from detector.detector import Detector
 from solver.solver import play_answers
 
 if __name__ == "__main__":
+    from alignment_ui import run_alignment_ui
     
     detector = Detector()
+    
+    # Run alignment UI and wait for user to click Capture
+    app = run_alignment_ui(detector)
+    app.quit()
+        
     screenshot = detector.capture_screenshot()
     
     _rows = 4
@@ -15,10 +21,16 @@ if __name__ == "__main__":
     answers = board.find_words()
 
     print(f"Found {len(answers.keys())} words")
-    play_answers(
-        board,
-        answers,
-        move_duration=0.03,
-        pause_between_words=0.05,
-        words=sorted(answers.keys(), key=lambda s: (-len(s), s)),
+    import multiprocessing
+    p = multiprocessing.Process(
+        target=play_answers,
+        kwargs=dict(
+            board=board,
+            answers=answers,
+            move_duration=0.03,
+            pause_between_words=0.05,
+            words=sorted(answers.keys(), key=lambda s: (-len(s), s))
+        )
     )
+    p.start()
+    p.join()
